@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional CV Builder — Muhammad Arif Awan</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;font-size:14px;background:#e8eaf0;color:#1a1a1a}
+.app{display:flex;height:100vh;min-height:600px;overflow:hidden}
+.sidebar{width:235px;min-width:180px;background:#1a2535;display:flex;flex-direction:column;overflow:hidden;box-shadow:2px 0 10px rgba(0,0,0,.2)}
+.sidebar-logo{padding:14px 16px 10px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sidebar-logo h1{font-size:13px;font-weight:700;color:#fff;line-height:1.3}
+.sidebar-logo p{font-size:10px;color:rgba(255,255,255,.45);margin-top:2px}
+.tab-list{display:flex;flex-direction:column;padding:7px;gap:2px;overflow-y:auto;flex:1}
+.tab-btn{display:flex;align-items:center;gap:9px;padding:8px 10px;border:none;background:transparent;border-radius:6px;cursor:pointer;font-size:12px;color:rgba(255,255,255,.6);text-align:left;width:100%;transition:all .15s;font-family:Arial,sans-serif}
+.tab-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.tab-btn.active{background:rgba(255,255,255,.14);color:#fff;font-weight:600;border-left:3px solid #4a9eff}
+.tab-btn svg{width:15px;height:15px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vis-on{margin-left:auto;font-size:9px;padding:1px 6px;border-radius:8px;background:rgba(52,199,89,.2);color:#5cd679;border:1px solid rgba(52,199,89,.3);white-space:nowrap}
+.vis-off{margin-left:auto;font-size:9px;padding:1px 6px;border-radius:8px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.1);white-space:nowrap}
+.sidebar-footer{padding:8px 14px;border-top:1px solid rgba(255,255,255,.07);font-size:9px;color:rgba(255,255,255,.25)}
+.editor{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.toolbar{display:flex;align-items:center;gap:5px;padding:8px 12px;border-bottom:1px solid #d0d4de;background:#fff;flex-wrap:wrap}
+.tlabel{font-size:11px;color:#666;font-weight:600;white-space:nowrap}
+.sep{width:1px;height:20px;background:#d0d4de;margin:0 3px;flex-shrink:0}
+.tbtn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid #c8ccd8;background:#fff;border-radius:6px;cursor:pointer;font-size:12px;color:#1a1a1a;font-family:Arial,sans-serif;transition:all .15s;white-space:nowrap}
+.tbtn:hover{background:#f0f2f7;border-color:#999}
+.tbtn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tbtn.pdf{background:#c0392b;color:#fff;border-color:#a93226;font-weight:600}
+.tbtn.pdf:hover{background:#a93226}
+.tbtn.doc{background:#1a5276;color:#fff;border-color:#154360;font-weight:600}
+.tbtn.doc:hover{background:#154360}
+.tbtn.htm{background:#1a7a4a;color:#fff;border-color:#145a38;font-weight:600}
+.tbtn.htm:hover{background:#145a38}
+.tbtn.vis-btn-on{background:#e8f0fb;color:#1a6bbf;border-color:#a8c8f0;font-size:11px}
+.tbtn.vis-btn-off{background:#f5f5f5;color:#888;border-color:#ccc;font-size:11px}
+select.sel{padding:5px 7px;border:1px solid #c8ccd8;border-radius:6px;background:#fff;color:#1a1a1a;font-size:12px;font-family:Arial,sans-serif;cursor:pointer}
+.main-area{display:flex;flex:1;overflow:hidden}
+.form-panel{width:315px;min-width:240px;background:#fff;border-right:1px solid #d0d4de;overflow-y:auto;padding:13px}
+.form-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;padding-bottom:9px;border-bottom:1px solid #e8eaf0}
+.form-head h3{font-size:13px;font-weight:700;color:#1a1a1a}
+.field-row{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}
+.field-row label{font-size:10px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.04em}
+.field-row input,.field-row textarea{padding:6px 8px;border:1px solid #c8ccd8;border-radius:5px;background:#fff;color:#1a1a1a;font-size:12px;font-family:Arial,sans-serif;width:100%;resize:vertical;transition:border-color .15s}
+.field-row input:focus,.field-row textarea:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.08)}
+.field-row textarea{min-height:55px;line-height:1.5}
+.ecard{border:1px solid #e0e3ea;border-radius:7px;padding:10px;margin-bottom:7px;background:#f9fafc}
+.ecard-head{display:flex;align-items:center;gap:6px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #e8eaf0}
+.ecard-head span{font-size:11px;font-weight:600;flex:1;color:#1a1a1a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.edel{background:none;border:none;cursor:pointer;color:#aaa;padding:2px 4px;border-radius:4px;display:flex}
+.edel:hover{color:#c0392b;background:#fdf0ef}
+.edel svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.add-btn{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px dashed #c8ccd8;background:transparent;border-radius:6px;cursor:pointer;font-size:12px;color:#888;width:100%;font-family:Arial,sans-serif;margin-top:4px;transition:all .15s}
+.add-btn:hover{background:#f5f7fb;color:#1a1a1a;border-color:#1e3a5f}
+.add-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round}
+.skrow{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.skrow input{flex:1;padding:5px 8px;border:1px solid #c8ccd8;border-radius:5px;background:#fff;color:#1a1a1a;font-size:12px;font-family:Arial,sans-serif}
+.preview-panel{flex:1;background:#cdd2dc;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:18px}
+.plabel{font-size:10px;font-weight:700;color:#8896aa;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;align-self:flex-start;padding-left:4px}
+#cvPaper{background:#fff;width:100%;max-width:710px;min-height:980px;box-shadow:0 4px 28px rgba(0,0,0,.2);font-family:Georgia,serif;color:#1a1a1a}
+#cvPaper.fsans{font-family:Arial,Helvetica,sans-serif}
+#cvPaper.fmodern{font-family:Calibri,'Trebuchet MS',sans-serif}
+.status-bar{padding:5px 12px;border-top:1px solid #d0d4de;background:#f5f6fa;display:flex;align-items:center;gap:8px;font-size:11px;color:#666}
+.sdot{width:7px;height:7px;border-radius:50%;background:#34c759;flex-shrink:0}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:10px;padding:22px;width:380px;max-width:92vw;box-shadow:0 8px 40px rgba(0,0,0,.25)}
+.modal h2{font-size:14px;font-weight:700;margin-bottom:7px}
+.modal p{font-size:12px;color:#555;line-height:1.6;margin-bottom:10px}
+.modal ol{font-size:12px;color:#444;line-height:1.9;padding-left:18px;margin-bottom:14px}
+.modal-close{padding:6px 16px;border:1px solid #ccc;border-radius:6px;background:#fff;cursor:pointer;font-size:12px;font-family:Arial,sans-serif}
+.modal-close:hover{background:#f0f2f7}
+</style>
+</head>
+<body>
+
+<div class="modal-bg" id="pdfModal">
+  <div class="modal">
+    <h2>📄 How to Save as PDF</h2>
+    <p>Your CV has been opened in a new tab. Follow these steps:</p>
+    <ol>
+      <li>Press <strong>Ctrl+P</strong> (Windows) or <strong>Cmd+P</strong> (Mac)</li>
+      <li>Set <strong>Destination</strong> → <em>"Save as PDF"</em></li>
+      <li>Set <strong>Paper size</strong> → <em>A4</em></li>
+      <li>Set <strong>Margins</strong> → <em>Minimum</em> or <em>None</em></li>
+      <li>Tick <strong>"Background graphics"</strong> to keep colors</li>
+      <li>Click <strong>Save</strong></li>
+    </ol>
+    <div style="text-align:right"><button class="modal-close" onclick="document.getElementById('pdfModal').classList.remove('open')">Got it</button></div>
+  </div>
+</div>
+
+<div class="app">
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <h1>CV Builder Pro</h1>
+      <p>Muhammad Arif Awan</p>
+    </div>
+    <div class="tab-list" id="tabList"></div>
+    <div class="sidebar-footer">v2.0 — All data loaded from original CV</div>
+  </div>
+  <div class="editor">
+    <div class="toolbar">
+      <span class="tlabel">Export:</span>
+      <button class="tbtn pdf" onclick="exportPDF()">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> PDF
+      </button>
+      <button class="tbtn doc" onclick="exportDOC()">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Word DOC
+      </button>
+      <button class="tbtn htm" onclick="exportHTML()">
+        <svg viewBox="0 0 24 24"><polyline points="16,18 22,12 16,6"/><polyline points="8,6 2,12 8,18"/></svg> HTML
+      </button>
+      <div class="sep"></div>
+      <span class="tlabel">Style:</span>
+      <select class="sel" id="styleSel" onchange="applyStyle(this.value)">
+        <option value="classic">Classic Blue</option>
+        <option value="modern">Modern Green</option>
+        <option value="minimal">Minimal</option>
+        <option value="creative">Creative Purple</option>
+        <option value="executive">Executive Dark</option>
+        <option value="teal">Corporate Teal</option>
+      </select>
+      <span class="tlabel">Font:</span>
+      <select class="sel" id="fontSel" onchange="applyFont(this.value)">
+        <option value="">Serif</option>
+        <option value="fsans">Sans-Serif</option>
+        <option value="fmodern">Modern</option>
+      </select>
+      <div class="sep"></div>
+      <button class="tbtn" onclick="toggleEditor()">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg> Toggle Editor
+      </button>
+    </div>
+    <div class="main-area">
+      <div class="form-panel" id="formPanel"></div>
+      <div class="preview-panel">
+        <div class="plabel">Live Preview</div>
+        <div id="cvPaper"></div>
+      </div>
+    </div>
+    <div class="status-bar"><span class="sdot"></span><span id="statusMsg">All CV data loaded — edit any field and preview updates instantly</span></div>
+  </div>
+</div>
+
+<script>
+const COLORS={
+  classic:{hdr:'#1e3a5f',hdrTxt:'#fff',accent:'#1e3a5f',aside:'#eef3f8',asideBorder:'#ccd9e8'},
+  modern:{hdr:'#1a5c38',hdrTxt:'#fff',accent:'#1a5c38',aside:'#e8f5ee',asideBorder:'#b8dfc8'},
+  minimal:{hdr:'#f0f2f5',hdrTxt:'#1a1a1a',accent:'#444',aside:'#f7f8fa',asideBorder:'#ddd'},
+  creative:{hdr:'#2d1b69',hdrTxt:'#fff',accent:'#2d1b69',aside:'#f0ecfb',asideBorder:'#c8b8f0'},
+  executive:{hdr:'#111',hdrTxt:'#fff',accent:'#8b0000',aside:'#f8f0f0',asideBorder:'#e0c8c8'},
+  teal:{hdr:'#0b6b6b',hdrTxt:'#fff',accent:'#0b6b6b',aside:'#e4f4f4',asideBorder:'#a8d8d8'},
+};
+
+const D = {
+  style:'classic', font:'',
+  sections:{
+    header:  {label:'Personal Info',   icon:'user',     visible:true},
+    about:   {label:'About Me',        icon:'file',     visible:true},
+    experience:{label:'Experience',    icon:'brief',    visible:true},
+    education: {label:'Education',     icon:'book',     visible:true},
+    skills:    {label:'Skills',        icon:'tool',     visible:true},
+    certs:     {label:'Certifications',icon:'award',    visible:true},
+  },
+  data:{
+    header:{
+      name:'MUHAMMAD ARIF SAID AKBAR AWAN',
+      title:'IT & Operations Support Executive | Computer Operator | Data Entry Specialist',
+      phone:'+92 300 1401022',
+      email:'92arifawan@gmail.com',
+      linkedin:'linkedin.com/in/muhammadarifawan92',
+      dob:'15-Feb-1984',
+      passport:'AK1988724',
+      passportValidity:'05-Feb-2036',
+      passportIssue:'06-Feb-2026',
+      passportBooklet:'H0423308',
+      prevPassport:'AK1988723',
+      eid:'784198416269086',
+      cnic:'13503-0684872-9',
+      address:'Near Ghosia Masjid, Upper Noghazi, Mansehra, KPK, Pakistan',
+      drivingUAE:'No. 1086989 — Light Vehicle/Auto, Issued: 14-12-2014, Traffic Code: 1120120288',
+      drivingKPK:'No. 101000056585 — M.Cycle+Car/Jeep, Issued: 28-06-2021, Expires: 27-06-2026',
+    },
+    about:'Dedicated IT & Operations professional with 10+ years UAE experience at Al Ain Co-Operative Society as Computer Operator. Holds renewed Pakistani Passport (AK1988724, valid to Feb-2036), UAE Driving License, Emirates ID (784198416269086) and UAE Police Clearance Certificate (Jan 2025). BA from Hazara University. Certified in SAP ERP, Soft Skills (OEC/ICMPD), Cisco Networking, Power BI, AutoCAD, AI & Data Science, and Disaster Risk Reduction (UNDP). Seeking IT Support, Operations, or Data Entry roles in the UAE.',
+    experience:[
+      {title:'Computer Operator (IT Dept)',org:'Al Ain Co-Operative Society',location:'Al Ain, UAE',dates:'19 Mar 2012 – 22 Jun 2022 (10 Years 3 Months)',desc:'Managed computer operations, data entry, system maintenance and IT support. Received Certificate of Achievement for SAP ERP implementation 2019 (signed by GM & Director of Finance). HR Certificates: Whom We Are (10-Jan-21) & Personal Hygiene & Grooming (27-Jan-21). Emirates ID: 784198416269086.'},
+      {title:'Data Entry Operator',org:'DCO Office Computer & Info Cell, District Govt Mansehra',location:'Mansehra, Pakistan',dates:'1 Dec 2006 – 10 Aug 2007',desc:'Punctual, dedicated and honest with excellent job knowledge. Certified by District Officer Planning / Incharge DCO Info Cell Mansehra (No. 4192, Dated 13.8.2007).'},
+      {title:'Key Punch Operator',org:'SRSP (Sarhad Rural Support Programme)',location:'Mansehra, Pakistan',dates:'Dec 2006 – Dec 2007',desc:'Punched earthquake-affected area data (deaths, injuries, house damages, widows, orphans). Generated reports. Recognised as honest, dedicated and hardworking by Manager Operations Shakeel Ahmed.'},
+      {title:'Key Punch Operator',org:'ERRA Livelihood Cash Grant Programme',location:'Mansehra, Pakistan',dates:'Jun 2006 – Jun 2007',desc:'IT & data support to DCO Office. Prepared PowerPoint presentations, Budget Reports, DRR presentations. Assisted workshops, checked MIS status, supported appeals scrutiny.'},
+    ],
+    education:[
+      {degree:'Bachelor of Arts (BA)',institution:'Hazara University, Mansehra',year:'November 2010',detail:'2nd Division | Roll: 25686 | Reg: 08-P-4165 | Conferred 07-02-2011'},
+      {degree:'HSSC (Pre-Engineering)',institution:'BISE Abbottabad, NWFP',year:'May 2005',detail:'Grade D (Fair) | 473/1100 | Roll: 59536 | Subjects: English, Urdu, Islamiyat, Mathematics, Physics, Chemistry'},
+      {degree:'Diploma in IT (1 Year)',institution:'JICS Mansehra / KPBTE Peshawar',year:'Dec 2011',detail:'512/800 marks | Roll: 33175 | Cert: 386826 | Subjects: IT Intro, Office Automation, Data Structure, C Programming, OS, Financial Accounting'},
+      {degree:'Diploma Hardware Engineering (8 Months)',institution:'The Brains College, Lahore',year:'Oct 2004',detail:'Grade B | Roll: 4036 | Ref: BIT-4694-2004 | Electronics, DOS/Windows, HW/SW Installation, Troubleshooting, Networking, Repair'},
+      {degree:'3-Month Computer Diploma',institution:'The Brains College, Lahore',year:'Jun 2004',detail:'Grade A | Roll: 4126 | Windows, MS Office Suite, Flash MX, Adobe Photoshop 8'},
+      {degree:'3-Month Computer Course',institution:'Abasein Computer Institute, Mansehra',year:'Apr–Jul 2000',detail:'Grade B | Roll: 1967 | MS DOS, Foxpro, dBase III, Windows, MS Office, Inpage'},
+    ],
+    skills:[
+      'SAP ERP Implementation & Support',
+      'Computer Operations & IT Support',
+      'Data Entry & Database Management',
+      'MS Office Suite (Word, Excel, PowerPoint)',
+      'Power BI Desktop for Data Analysis',
+      'Networking Fundamentals (Cisco)',
+      'AutoCAD (FVO Certified)',
+      'AI & Data Science',
+      'Soft Skills & Career Readiness (OEC/ICMPD)',
+      'Medical Billing & Healthcare Admin',
+      'Hardware Engineering & Troubleshooting',
+      'MIS Reporting & Budget Preparation',
+      'Disaster Risk Reduction (UNDP)',
+      'UAE Driving License (Light Vehicle)',
+    ],
+    certs:[
+      {num:'01',title:'SAP ERP Achievement',org:'Al Ain Co-Op Society UAE (2019)',detail:'Meritorious performance. Signed by GM & Director of Finance.'},
+      {num:'02',title:'HR Certificate of Trainings',org:'Al Ain Co-Op Society UAE (Jan 2021)',detail:'Whom We Are (10-Jan-21) & Personal Hygiene & Grooming (27-Jan-21). Signed by Corporate GM & HR Manager.'},
+      {num:'03',title:'Soft Skills Training',org:'OEC & ICMPD / EU (22 Nov 2025)',detail:'Cert: 8f3871f2 | 9 Hours | Signed by Ms. Marija Raus (ICMPD) & Mr. Naseer Khan Kashani (MD, OEC)'},
+      {num:'04',title:'Police Clearance Certificate',org:'PAL Mansehra (02 Jan 2025)',detail:'No. 71/PAL | UAE Embassy attested (Ref: 20002907) | Valid for UAE visa'},
+      {num:'05',title:'UAE Covid-19 Vaccination',org:'MOH UAE (2021–2022)',detail:'EID: 784198416269086 | Abu Dhabi | 4 doses complete'},
+      {num:'06',title:'Pakistani Passport',org:'AK1988724 (Valid to 05-Feb-2036)',detail:'Issue: 06-Feb-2026 | Booklet: H0423308 | CNIC: 13503-0684872-9 | Prev: AK1988723'},
+      {num:'07',title:'Student of the Month',org:'The Brains College Lahore (Apr 2004)',detail:'Grade A Software | Roll: 4126 | Teacher: Mr. Muhammad Azhar'},
+      {num:'08',title:'Disaster Risk Reduction',org:'UNDP Workshop (Jan 2007)',detail:'3-day workshop, Mansehra. Signed by UNDP Asst Resident Rep Mohammad Zafar Iqbal'},
+      {num:'09',title:'AutoCAD Training',org:'FVO Peshawar (2009)',detail:'20 Jul–20 Oct 2009 | Reg: Fvo/p/sc-45386'},
+      {num:'10',title:'UAE Driving License',org:'Abu Dhabi (No. 1086989)',detail:'Light Vehicle/Auto | Issued: 14-12-2014 | Traffic Code: 1120120288'},
+      {num:'11',title:'KPK Driving License',org:'No. 101000056585',detail:'M.Cycle+Car/Jeep | Issued: 28-06-2021 | Expires: 27-06-2026'},
+      {num:'12',title:'AI & Data Science',org:'KPSDP (Nov 2025)',detail:'ID: 4b4f613ddc'},
+      {num:'13',title:'Networking with Cisco',org:'KPSDP (Nov 2025)',detail:'ID: 1c6c12acd6'},
+      {num:'14',title:'Power BI Desktop',org:'KPSDP (Sep 2025)',detail:'ID: 98f9c04622'},
+      {num:'15',title:'Medical Billing & Healthcare',org:'Moon Creations MBT',detail:'Batch 16. Signed by CEO/Trainer Farkhanda Azeem'},
+    ],
+  }
+};
+
+let activeTab = 'header';
+function ss(m){document.getElementById('statusMsg').textContent=m;}
+
+const SVG={
+  user:'<svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  file:'<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>',
+  brief:'<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  book:'<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  tool:'<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+  award:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>',
+  trash:'<svg viewBox="0 0 24 24"><polyline points="3,6 5,6 21,6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+  plus:'<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  eye:'<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeoff:'<svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',
+};
+
+function renderTabs(){
+  const tl=document.getElementById('tabList'); tl.innerHTML='';
+  Object.entries(D.sections).forEach(([k,s])=>{
+    const b=document.createElement('button');
+    b.className='tab-btn'+(activeTab===k?' active':'');
+    b.innerHTML=`${SVG[s.icon]}<span style="flex:1">${s.label}</span><span class="${s.visible?'vis-on':'vis-off'}">${s.visible?'On':'Off'}</span>`;
+    b.onclick=()=>{activeTab=k;renderTabs();renderForm();};
+    tl.appendChild(b);
+  });
+}
+
+function mkField(label, inputHtml){
+  const d=document.createElement('div'); d.className='field-row';
+  d.innerHTML=`<label>${label}</label>${inputHtml}`; return d;
+}
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function renderForm(){
+  const fp=document.getElementById('formPanel'); fp.innerHTML='';
+  const sec=D.sections[activeTab];
+  const hd=document.createElement('div'); hd.className='form-head';
+  hd.innerHTML=`<h3>${sec.label}</h3>
+    <button class="tbtn ${sec.visible?'vis-btn-on':'vis-btn-off'}" style="padding:4px 9px;font-size:11px" onclick="toggleSec('${activeTab}')">
+      ${sec.visible?SVG.eye:SVG.eyeoff} ${sec.visible?'Visible':'Hidden'}
+    </button>`;
+  fp.appendChild(hd);
+
+  if(activeTab==='header'){
+    const h=D.data.header;
+    const pairs=[
+      ['name','Full Name'],['title','Professional Title'],
+      ['phone','Phone'],['email','Email'],['linkedin','LinkedIn URL'],
+      ['dob','Date of Birth'],['cnic','CNIC'],
+      ['passport','Passport No.'],['passportValidity','Passport Valid Until'],
+      ['passportIssue','Passport Issue Date'],['passportBooklet','Passport Booklet No.'],['prevPassport','Previous Passport'],
+      ['eid','Emirates ID'],
+      ['address','Full Address'],
+      ['drivingUAE','UAE Driving License'],
+      ['drivingKPK','KPK Driving License'],
+    ];
+    pairs.forEach(([k,l])=>{
+      const v=h[k]||''; const long=v.length>65||k==='title'||k==='address'||k==='drivingUAE'||k==='drivingKPK';
+      const row=mkField(l, long?`<textarea rows="2">${esc(v)}</textarea>`:`<input value="${esc(v)}" />`);
+      row.querySelector(long?'textarea':'input').oninput=e=>{h[k]=e.target.value;renderPreview();};
+      fp.appendChild(row);
+    });
+  }
+  else if(activeTab==='about'){
+    const row=mkField('Profile Text',`<textarea rows="9">${esc(D.data.about)}</textarea>`);
+    row.querySelector('textarea').oninput=e=>{D.data.about=e.target.value;renderPreview();};
+    fp.appendChild(row);
+  }
+  else if(activeTab==='experience'){
+    D.data.experience.forEach((e,i)=>eCard(fp,'experience',i,
+      ['title','org','location','dates','desc'],
+      ['Job Title','Organisation','Location','Dates','Description']));
+    fp.appendChild(addBtn('experience',{title:'',org:'',location:'',dates:'',desc:''}));
+  }
+  else if(activeTab==='education'){
+    D.data.education.forEach((e,i)=>eCard(fp,'education',i,
+      ['degree','institution','year','detail'],
+      ['Degree / Diploma','Institution','Year','Details']));
+    fp.appendChild(addBtn('education',{degree:'',institution:'',year:'',detail:''}));
+  }
+  else if(activeTab==='skills'){
+    D.data.skills.forEach((sk,i)=>{
+      const row=document.createElement('div'); row.className='skrow';
+      const inp=document.createElement('input'); inp.value=sk;
+      inp.oninput=e=>{D.data.skills[i]=e.target.value;renderPreview();};
+      const del=document.createElement('button'); del.className='edel'; del.innerHTML=SVG.trash;
+      del.onclick=()=>{D.data.skills.splice(i,1);renderForm();renderPreview();};
+      row.appendChild(inp); row.appendChild(del); fp.appendChild(row);
+    });
+    const ab=document.createElement('button'); ab.className='add-btn';
+    ab.innerHTML=SVG.plus+' Add Skill';
+    ab.onclick=()=>{D.data.skills.push('New Skill');renderForm();renderPreview();};
+    fp.appendChild(ab);
+  }
+  else if(activeTab==='certs'){
+    D.data.certs.forEach((c,i)=>eCard(fp,'certs',i,
+      ['num','title','org','detail'],
+      ['No.','Certificate / Award Title','Issuer & Date','Details']));
+    fp.appendChild(addBtn('certs',{num:String(D.data.certs.length+1).padStart(2,'0'),title:'',org:'',detail:''}));
+  }
+}
+
+function eCard(parent,sec,idx,keys,labels){
+  const entry=D.data[sec][idx];
+  const card=document.createElement('div'); card.className='ecard';
+  const ch=document.createElement('div'); ch.className='ecard-head';
+  const ts=document.createElement('span'); ts.textContent=entry[keys[0]]||'New Entry';
+  const del=document.createElement('button'); del.className='edel'; del.innerHTML=SVG.trash;
+  del.onclick=()=>{D.data[sec].splice(idx,1);renderForm();renderPreview();};
+  ch.appendChild(ts); ch.appendChild(del); card.appendChild(ch);
+  keys.forEach((k,ki)=>{
+    const v=entry[k]||''; const long=ki===keys.length-1||v.length>55||k==='desc'||k==='detail';
+    const row=mkField(labels[ki], long?`<textarea rows="3">${esc(v)}</textarea>`:`<input value="${esc(v)}" />`);
+    const el=row.querySelector(long?'textarea':'input');
+    el.oninput=e=>{entry[k]=e.target.value; if(ki===0)ts.textContent=e.target.value||'New Entry'; renderPreview();};
+    card.appendChild(row);
+  });
+  parent.appendChild(card);
+}
+
+function addBtn(sec,template){
+  const b=document.createElement('button'); b.className='add-btn';
+  b.innerHTML=SVG.plus+' Add Entry';
+  b.onclick=()=>{D.data[sec].push({...template});renderForm();renderPreview();}; return b;
+}
+
+function toggleSec(k){D.sections[k].visible=!D.sections[k].visible;renderTabs();renderForm();renderPreview();ss('"'+D.sections[k].label+'" → '+(D.sections[k].visible?'Visible':'Hidden'));}
+function applyStyle(v){D.style=v;renderPreview();ss('Theme changed to: '+v);}
+function applyFont(v){D.font=v;renderPreview();}
+function toggleEditor(){const fp=document.getElementById('formPanel');const h=fp.style.display==='none';fp.style.display=h?'':'none';ss(h?'Editor shown':'Full preview mode — click again to show editor');}
+
+function sh(t,ac){
+  return `<div style="font-size:9.5pt;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:${ac};border-bottom:2px solid ${ac};padding-bottom:3pt;margin-bottom:8pt;margin-top:0">${t}</div>`;
+}
+
+function buildCV(){
+  const d=D.data; const s=D.sections; const C=COLORS[D.style];
+  const ac=C.accent; const hb=C.hdr; const htc=C.hdrTxt; const ab=C.aside; const abd=C.asideBorder;
+  let h='';
+
+  if(s.header.visible){
+    const isMin=D.style==='minimal';
+    h+=`<div style="background:${hb};color:${htc};padding:22pt 24pt 16pt;${isMin?'border-bottom:3px solid #bbb':''}">
+      <div style="font-size:19pt;font-weight:700;letter-spacing:.03em;margin-bottom:3pt;color:${htc}">${d.header.name}</div>
+      <div style="font-size:9pt;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10pt;color:${htc};opacity:.88">${d.header.title}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:14pt;font-size:9pt;color:${htc};opacity:.9">
+        ${d.header.phone?`<span>&#9990; ${d.header.phone}</span>`:''}
+        ${d.header.email?`<span>&#9993; ${d.header.email}</span>`:''}
+        ${d.header.linkedin?`<span>&#128279; ${d.header.linkedin}</span>`:''}
+        ${d.header.address?`<span>&#128205; ${d.header.address}</span>`:''}
+      </div>
+      ${d.header.dob?`<div style="font-size:8.5pt;color:${htc};opacity:.7;margin-top:5pt">DOB: ${d.header.dob}</div>`:''}
+    </div>`;
+  }
+
+  h+=`<div style="display:flex">`;
+  h+=`<div style="flex:1;padding:16pt 18pt 18pt 22pt;min-width:0">`;
+
+  if(s.about.visible&&d.about){
+    h+=sh('Professional Profile',ac);
+    h+=`<div style="font-size:9.5pt;color:#333;line-height:1.65;margin-bottom:14pt">${d.about}</div>`;
+  }
+  if(s.experience.visible&&d.experience.length){
+    h+=sh('Work Experience',ac);
+    d.experience.forEach(e=>{
+      h+=`<div style="margin-bottom:11pt">
+        <div style="font-size:11pt;font-weight:700;color:#111">${e.title}</div>
+        <div style="font-size:9.5pt;color:#3a3a3a;margin-bottom:2pt"><strong>${e.org}</strong>${e.location?` &mdash; ${e.location}`:''}</div>
+        <div style="font-size:8.5pt;color:#888;font-style:italic;margin-bottom:3pt">${e.dates}</div>
+        <div style="font-size:9.5pt;color:#333;line-height:1.55">${e.desc}</div>
+      </div>`;
+    });
+  }
+  if(s.education.visible&&d.education.length){
+    h+=sh('Educational History',ac);
+    d.education.forEach(e=>{
+      h+=`<div style="margin-bottom:9pt">
+        <div style="font-size:11pt;font-weight:700;color:#111">${e.degree}</div>
+        <div style="font-size:9.5pt;color:#3a3a3a;margin-bottom:1pt">${e.institution}</div>
+        <div style="font-size:8.5pt;color:#888;font-style:italic;margin-bottom:2pt">${e.year}</div>
+        <div style="font-size:9pt;color:#555;line-height:1.5">${e.detail}</div>
+      </div>`;
+    });
+  }
+  h+=`</div>`;
+
+  h+=`<div style="width:198pt;min-width:198pt;background:${ab};padding:16pt 14pt 18pt;border-left:1px solid ${abd}">`;
+
+  if(s.skills.visible&&d.skills.length){
+    h+=sh('Skills',ac);
+    d.skills.forEach(sk=>{h+=`<div style="font-size:9pt;color:#333;padding:2.5pt 0;border-bottom:0.5px solid ${abd}">${sk}</div>`;});
+    h+=`<div style="margin-bottom:14pt"></div>`;
+  }
+  if(s.certs.visible&&d.certs.length){
+    h+=sh('Awards & Certifications',ac);
+    d.certs.forEach(c=>{
+      h+=`<div style="margin-bottom:6pt">
+        <span style="font-size:8.5pt;font-weight:700;color:${ac}">${c.num}</span>
+        <span style="font-size:9.5pt;font-weight:700;color:#111;margin-left:3pt">${c.title}</span>
+        <div style="font-size:8.5pt;color:#555;margin-top:1pt">${c.org}</div>
+        ${c.detail?`<div style="font-size:8pt;color:#777;line-height:1.4">${c.detail}</div>`:''}
+      </div>`;
+    });
+  }
+  if(s.header.visible){
+    const hdr=d.header;
+    h+=sh('Documents & ID',ac);
+    if(hdr.passport) h+=`<div style="font-size:8.5pt;color:#333;padding:2pt 0;border-bottom:0.5px solid ${abd}"><strong>Passport:</strong> ${hdr.passport} (Valid: ${hdr.passportValidity||''})</div>`;
+    if(hdr.cnic) h+=`<div style="font-size:8.5pt;color:#333;padding:2pt 0;border-bottom:0.5px solid ${abd}"><strong>CNIC:</strong> ${hdr.cnic}</div>`;
+    if(hdr.eid) h+=`<div style="font-size:8.5pt;color:#333;padding:2pt 0;border-bottom:0.5px solid ${abd}"><strong>Emirates ID:</strong> ${hdr.eid}</div>`;
+    if(hdr.drivingUAE) h+=`<div style="font-size:8.5pt;color:#333;padding:2pt 0;border-bottom:0.5px solid ${abd}"><strong>UAE DL:</strong> ${hdr.drivingUAE}</div>`;
+    if(hdr.drivingKPK) h+=`<div style="font-size:8.5pt;color:#333;padding:2pt 0"><strong>KPK DL:</strong> ${hdr.drivingKPK}</div>`;
+  }
+  h+=`</div></div>`;
+  return h;
+}
+
+function renderPreview(){
+  document.getElementById('cvPaper').className='cv-paper'+(D.font?' '+D.font:'');
+  document.getElementById('cvPaper').innerHTML=buildCV();
+}
+
+function getFont(){return D.font==='fsans'?'Arial,Helvetica,sans-serif':D.font==='fmodern'?'Calibri,Trebuchet MS,sans-serif':'Georgia,Times New Roman,serif';}
+
+function fullDocHtml(autoprint){
+  const f=getFont(); const C=COLORS[D.style];
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>CV - ${D.data.header.name}</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:${f};background:${autoprint?'#fff':'#ccc'};${autoprint?'':'-webkit-print-color-adjust:exact;print-color-adjust:exact'}}
+@page{size:A4;margin:8mm}@media print{body{background:#fff}.noprint{display:none}}</style></head>
+<body>${autoprint?'':'<div class="noprint" style="text-align:center;padding:14px;background:#1e3a5f"><button onclick="window.print()" style="padding:8px 20px;background:#fff;color:#1e3a5f;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-weight:700">Print / Save as PDF</button></div>'}
+${buildCV()}${autoprint?'<script>window.onload=function(){setTimeout(function(){window.print();},500);}<\/script>':''}</body></html>`;
+}
+
+function exportPDF(){
+  const w=window.open('','_blank');
+  w.document.write(fullDocHtml(true));
+  w.document.close();
+  document.getElementById('pdfModal').classList.add('open');
+  ss('PDF tab opened — choose "Save as PDF" in the print dialog');
+}
+function exportHTML(){
+  const a=document.createElement('a');
+  a.href='data:text/html;charset=utf-8,'+encodeURIComponent(fullDocHtml(false));
+  a.download=`CV_${D.data.header.name.replace(/\s+/g,'_')}.html`; a.click();
+  ss('HTML file downloaded');
+}
+function exportDOC(){
+  const d=D.data; const s=D.sections; const C=COLORS[D.style]; const ac=C.accent; const ab=C.aside; const f=getFont();
+  let doc=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="UTF-8"><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>90</w:Zoom></w:WordDocument></xml><![endif]-->
+<style>body{font-family:${f};font-size:11pt;margin:.7in;color:#1a1a1a}
+.sh{font-size:9pt;font-weight:bold;text-transform:uppercase;letter-spacing:1pt;color:${ac};border-bottom:1.5pt solid ${ac};padding-bottom:2pt;margin:10pt 0 5pt}
+.et{font-size:11pt;font-weight:bold;margin:0 0 1pt}.es{font-size:9.5pt;color:#3a3a3a;margin:0 0 1pt}
+.ed{font-size:8.5pt;color:#888;font-style:italic;margin:0 0 2pt}.ep{font-size:9.5pt;color:#333;margin:0 0 7pt}
+.sk{font-size:9pt;color:#333;border-bottom:.5pt solid #ddd;padding:1.5pt 0}
+.cn{font-size:8.5pt;font-weight:bold;color:${ac}}.ct{font-size:9.5pt;font-weight:bold}
+.co{font-size:8.5pt;color:#555}.cd{font-size:8pt;color:#777}</style></head><body>`;
+
+  if(s.header.visible){
+    doc+=`<div style="background:${C.hdr};color:${C.hdrTxt};padding:14pt 18pt;margin:-0.7in -0.7in 0 -0.7in">
+<p style="font-size:18pt;font-weight:bold;color:${C.hdrTxt};margin-bottom:3pt">${d.header.name}</p>
+<p style="font-size:9pt;color:${C.hdrTxt};letter-spacing:1pt;text-transform:uppercase;margin-bottom:6pt">${d.header.title}</p>
+<p style="font-size:9pt;color:${C.hdrTxt}">${[d.header.phone,d.header.email,d.header.linkedin].filter(Boolean).join('  |  ')}</p>
+${d.header.address?`<p style="font-size:8.5pt;color:${C.hdrTxt};margin-top:4pt;opacity:.85">${d.header.address}</p>`:''}
+</div>`;
+  }
+
+  doc+=`<table style="width:100%;border-collapse:collapse;margin-top:10pt"><tr>`;
+  doc+=`<td style="width:63%;vertical-align:top;padding-right:14pt">`;
+
+  if(s.about.visible&&d.about){
+    doc+=`<p class="sh">Professional Profile</p><p class="ep">${d.about}</p>`;
+  }
+  if(s.experience.visible&&d.experience.length){
+    doc+=`<p class="sh">Work Experience</p>`;
+    d.experience.forEach(e=>{doc+=`<p class="et">${e.title}</p><p class="es">${e.org}${e.location?' &mdash; '+e.location:''}</p><p class="ed">${e.dates}</p><p class="ep">${e.desc}</p>`;});
+  }
+  if(s.education.visible&&d.education.length){
+    doc+=`<p class="sh">Educational History</p>`;
+    d.education.forEach(e=>{doc+=`<p class="et">${e.degree}</p><p class="es">${e.institution}</p><p class="ed">${e.year}</p><p class="ep">${e.detail}</p>`;});
+  }
+  doc+=`</td><td style="width:37%;vertical-align:top;background:${ab};padding:10pt 12pt">`;
+
+  if(s.skills.visible&&d.skills.length){
+    doc+=`<p class="sh">Skills</p>`;
+    d.skills.forEach(sk=>{doc+=`<p class="sk">${sk}</p>`;});
+  }
+  if(s.certs.visible&&d.certs.length){
+    doc+=`<p class="sh" style="margin-top:12pt">Awards &amp; Certifications</p>`;
+    d.certs.forEach(c=>{doc+=`<p style="margin-bottom:5pt"><span class="cn">${c.num} </span><span class="ct">${c.title}</span><br><span class="co">${c.org}</span>${c.detail?`<br><span class="cd">${c.detail}</span>`:''}</p>`;});
+  }
+  if(s.header.visible){
+    const hdr=d.header;
+    doc+=`<p class="sh" style="margin-top:12pt">Documents &amp; ID</p>`;
+    if(hdr.passport) doc+=`<p class="sk"><b>Passport:</b> ${hdr.passport} (Valid: ${hdr.passportValidity||''})</p>`;
+    if(hdr.cnic) doc+=`<p class="sk"><b>CNIC:</b> ${hdr.cnic}</p>`;
+    if(hdr.eid) doc+=`<p class="sk"><b>Emirates ID:</b> ${hdr.eid}</p>`;
+    if(hdr.drivingUAE) doc+=`<p class="sk"><b>UAE DL:</b> ${hdr.drivingUAE}</p>`;
+    if(hdr.drivingKPK) doc+=`<p class="sk"><b>KPK DL:</b> ${hdr.drivingKPK}</p>`;
+  }
+  doc+=`</td></tr></table></body></html>`;
+
+  const blob=new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download=`CV_${d.header.name.replace(/\s+/g,'_')}.doc`; a.click();
+  ss('Word DOC downloaded — open in Microsoft Word or LibreOffice');
+}
+
+renderTabs(); renderForm(); renderPreview();
+</script>
+</body>
+</html>
