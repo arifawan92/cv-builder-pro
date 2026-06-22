@@ -275,6 +275,12 @@ function printCV(){
   window.print();
 }
 
+function emailCV(){
+  var subject = "Professional CV - Muhammad Arif Said Akbar Awan";
+  var body = "Hello,%0D%0A%0D%0APlease find my professional CV. You can view it online at:%0D%0A" + window.location.href + "%0D%0A%0D%0ABest regards,%0D%0AMuhammad Arif Said Akbar Awan%0D%0AEmail: 92arifawan@gmail.com%0D%0APhone: +92 300 1401022";
+  window.location.href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + body;
+}
+
 function downloadDOC(){
   const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
 <head><meta charset="UTF-8"><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>90</w:Zoom></w:WordDocument></xml><![endif]-->
@@ -301,9 +307,9 @@ body{font-family:Georgia,serif;font-size:11pt;margin:.7in;color:#1a1a1a}
 <table style="width:100%;border-collapse:collapse;margin-top:10pt"><tr>
 <td style="width:63%;vertical-align:top;padding-right:14pt">
 <p class="sh">Professional Profile</p>
-<p class="ep">Dedicated IT &amp; Operations professional with 10+ years UAE experience at Al Ain Co-Operative Society as Computer Operator. Holds renewed Pakistani Passport (AK1988724, valid to Feb-2036), UAE Driving License, Emirates ID (784198416269086) and UAE Police Clearance Certificate (Jan 2025). BA from Hazara University. Certified in SAP ERP, Soft Skills (OEC/ICMPD), Cisco Networking, Power BI, AutoCAD, AI &amp; Data Science, and Disaster Risk Reduction (UNDP). Seeking IT Support, Operations, or Data Entry roles in the UAE.</p>
+<p class="ep">Dedicated IT &amp; Operations professional with 10+ years UAE experience at Al Ain Co-Operative Society as Computer Operator. Holds renewed Pakistani Passport (AK1988724, valid to Feb-2036), UAE Driving License, Emirates ID (. ) and UAE Police Clearance Certificate (Jan 2025). BA from Hazara University. Certified in SAP ERP, Soft Skills (OEC/ICMPD), Cisco Networking, Power BI, AutoCAD, AI &amp; Data Science, and Disaster Risk Reduction (UNDP). Seeking IT Support, Operations, or Data Entry roles in the UAE.</p>
 <p class="sh">Work Experience</p>
-<p class="et">Computer Operator (IT Dept)</p><p class="es">Al Ain Co-Operative Society &mdash; Al Ain, UAE</p><p class="ed">19 Mar 2012 – 22 Jun 2022 (10 Years 3 Months)</p><p class="ep">Managed computer operations, data entry, system maintenance and IT support. Received Certificate of Achievement for SAP ERP implementation 2019 (signed by GM &amp; Director of Finance). HR Certificates: Whom We Are (10-Jan-21) &amp; Personal Hygiene &amp; Grooming (27-Jan-21). Emirates ID: 784198416269086.</p>
+<p class="et">Computer Operator (IT Dept)</p><p class="es">Al Ain Co-Operative Society &mdash; Al Ain, UAE</p><p class="ed">19 Mar 2012 – 22 Jun 2022 (10 Years 3 Months)</p><p class="ep">Managed computer operations, data entry, system maintenance and IT support. Received Certificate of Achievement for SAP ERP implementation 2019 (signed by GM &amp; Director of Finance). HR Certificates: Whom We Are (10-Jan-21) &amp; Personal Hygiene &amp; Grooming (27-Jan-21). Emirates ID:. .</p>
 <p class="et">Data Entry Operator</p><p class="es">DCO Office Computer &amp; Info Cell, District Govt Mansehra &mdash; Mansehra, Pakistan</p><p class="ed">1 Dec 2006 – 10 Aug 2007</p><p class="ep">Punctual, dedicated and honest with excellent job knowledge. Certified by District Officer Planning / Incharge DCO Info Cell Mansehra (No. 4192, Dated 13.8.2007).</p>
 <p class="et">Key Punch Operator</p><p class="es">SRSP (Sarhad Rural Support Programme) &mdash; Mansehra, Pakistan</p><p class="ed">Dec 2006 – Dec 2007</p><p class="ep">Punched earthquake-affected area data (deaths, injuries, house damages, widows, orphans). Generated reports. Recognised as honest, dedicated and hardworking by Manager Operations Shakeel Ahmed.</p>
 <p class="et">Key Punch Operator</p><p class="es">ERRA Livelihood Cash Grant Programme &mdash; Mansehra, Pakistan</p><p class="ed">Jun 2006 – Jun 2007</p><p class="ep">IT &amp; data support to DCO Office. Prepared PowerPoint presentations, Budget Reports, DRR presentations. Assisted workshops, checked MIS status, supported appeals scrutiny.</p>
@@ -337,7 +343,7 @@ body{font-family:Georgia,serif;font-size:11pt;margin:.7in;color:#1a1a1a}
 <p class="sh">Documents &amp; ID</p>
 <p class="di"><b>Passport:</b> AK1988724 (Valid: 05-Feb-2036)</p>
 <p class="di"><b>CNIC:</b> 13503-0684872-9</p>
-<p class="di"><b>Emirates ID:</b> 784198416269086</p>
+<p class="di"><b>Emirates ID:</b>. </p>
 <p class="di"><b>UAE DL:</b> No. 1086989 — Light Vehicle/Auto, Issued: 14-12-2014</p>
 <p class="di"><b>KPK DL:</b> No. 101000056585 — M.Cycle+Car/Jeep, Expires: 27-06-2026</p>
 </td></tr></table></body></html>`;
